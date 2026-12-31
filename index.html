@@ -281,6 +281,80 @@ body[data-stage="title"] .setup{background:rgba(0,0,0,.48)}
 #shijimiFlow .sf-ar{font-size:clamp(16px,1.6vw,26px)}
 
 #bgimg{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:5;pointer-events:none;display:none;background:#7eb7e6}
+
+/* ===== スマホ縦持ち対応（2026-12-31追加）横向き・PCの見た目は変えない ===== */
+@media (orientation: portrait){
+  .ttl{font-size:14.5vw}
+  .tsub{font-size:6vw}
+  .card{font-size:5vw;padding:2vh 5vw;max-width:94vw}
+  .card.purpose{font-size:6.4vw}
+  .setup{font-size:4vw;max-width:94vw}
+  .bigbtn{font-size:7.2vw;white-space:nowrap;padding:.5em 1.1em}
+  .keys{display:none}
+  .bonusTitle{font-size:9.5vw}
+  .qhead{right:2vw;max-width:96vw;top:1.2vh}
+  .qnum{font-size:6.4vw}
+  .qtheme{font-size:4.6vw}
+  #counter{top:9.5vh}
+  .expHandle{top:9.5vh;font-size:4vw}
+  #endBtn{top:15vh}
+  .panel.band,.amini{max-height:38vh;left:2.5vw;right:2.5vw}
+  .panel.band .q{font-size:6.6vw;line-height:1.35}
+  .panel.band .q .ch{font-size:5.8vw}
+  .panel.band .ctx.only{font-size:6vw}
+  .ox.compact div{width:15vw;height:15vw;font-size:10.5vw}
+  .apanel{max-height:44vh}
+  .why{font-size:4.7vw;line-height:1.5}
+  .why .appeal{font-size:6vw}
+  .why .appeal2{font-size:5vw}
+  .why .appeal-src{font-size:3.4vw}
+  .aword{font-size:7.4vw}
+  .abadge{font-size:11vw}
+  .src{font-size:3.2vw}
+  .aside{max-width:42vw}
+  .aimg,.agraph,.aside img,.aside svg{max-width:42vw;max-height:20vh}
+  .amini .abadge{font-size:10vw}
+  .amini .aword{font-size:6.4vw}
+  .amini .ahint{font-size:3.6vw}
+  .qimg{width:52vw;top:13vh;right:3vw;max-height:30vh}
+  .expVisuals{width:66vw;bottom:47vh;top:14vh}
+  .expVisuals .aimg{width:66vw;max-height:34vh}
+  .expVisuals .agraph{max-height:30vh}
+  .expVisuals .aimg.a-hamanasu{width:66vw;max-width:66vw;max-height:38vh}
+  .expVisuals .agraph.dune30{width:66vw}
+  #globelab{font-size:6vw;white-space:normal;text-align:center;width:92vw;top:13vh}
+  #shijimiFlow{left:3vw;top:13vh;max-width:94vw}
+  #shijimiFlow .sf-steps{flex-wrap:wrap}
+  #shijimiFlow .sf-st{white-space:normal;font-size:3.6vw}
+  #shijimiFlow .sf-title{font-size:4.6vw}
+  #shijimiFlow .sf-note{font-size:3.4vw}
+  .mh{top:13vh}
+  .mh.many,.mh.six{width:96vw}
+  .mh.many .mhc{flex:0 0 22vw;width:22vw}
+  .mhc{max-width:30vw}
+  .mhc .no{font-size:5vw}
+  .ubox h2,.rbox h2{font-size:9vw}
+  .ubox .ug{font-size:24vw}
+  .ubox p{font-size:5vw}
+  .ubox button,.rbox button{font-size:4.6vw}
+  .rrow{font-size:4.6vw}
+  .wheel{width:42vw;min-width:0}
+  .wheel .who{font-size:4.4vw}
+  .wheel .slot{font-size:4.6vw;min-height:7em}
+  .wheel .slot .picon{width:20vw;height:20vw}
+  #remain{font-size:4.4vw}
+  .btn3d{font-size:4.8vw}
+  .titlebg-credit{font-size:3vw;left:3vw}
+  #nav{bottom:auto!important;top:20.5vh;right:2vw}
+  .amini .ahint{display:none}
+}
+/* タッチ端末：送りボタンと人数調整を常に見せる（PCは今まで通り） */
+@media (pointer: coarse){
+  #nav{opacity:1}
+  #nav button{width:46px;height:44px;font-size:26px}
+  #counter .adj{display:flex}
+  #counter button{padding:6px 12px;font-size:16px}
+}
 </style></head>
 <body data-stage="title">
 <div id="titlebg" aria-hidden="true"><div class="titlebg-photo"></div><div class="titlebg-shade"></div><div class="titlebg-credit">地図・空中写真：国土地理院／行政区域：国土数値情報（国土交通省）</div></div>
@@ -4234,6 +4308,20 @@ S3.init($('#gl')); const q=location.hash.match(/s=(\d+)/); if(q){ cur=+q[1]; } r
   S3x.setAnswer=function(on){ const r=pa(on); ans=!!on; upd(); return r; };
 })();
 
+})();
+</script>
+
+<script>
+/* スマホ：画面タップで送る（右側=すすむ／左端=もどる）。PCの操作は変えない */
+(function(){
+  if(!window.matchMedia || !matchMedia('(pointer: coarse)').matches) return;
+  document.addEventListener('click', function(e){
+    if(e.target.closest('button,input,label,a,select,.setup,#counter,#nav,#unlock,.ubox,.rbox,#ov3d')) return;
+    var ov = document.getElementById('ov3d');
+    if(ov && ov.classList.contains('on')) return;
+    var key = e.clientX < window.innerWidth * 0.22 ? 'ArrowLeft' : 'ArrowRight';
+    window.dispatchEvent(new KeyboardEvent('keydown', {key: key, bubbles: true}));
+  });
 })();
 </script>
 </body></html>
