@@ -146,8 +146,8 @@ button.hot{background:linear-gradient(180deg,#ff6b5e,#d32f2f)}
 
 #bgfr{position:fixed;inset:0;width:100vw;height:100vh;border:0;z-index:5;pointer-events:none;opacity:0;transition:none;background:#7eb7e6}
 #bgfr.on{opacity:1;transition:opacity .2s}
-#endBtn{position:fixed;right:14px;top:calc(2.6vh + 116px + max(0px, (1.2vw - 14px) * 2.4));z-index:45;font-size:12px;line-height:1;padding:6px 10px;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:rgba(0,0,0,.45);color:rgba(255,255,255,.8);cursor:pointer;opacity:.7}
-#endBtn:hover{opacity:1}
+
+
 #qload{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(16,12,10,.82);color:#fff;font-size:clamp(28px,7vw,56px);font-weight:800;letter-spacing:.06em;z-index:28;opacity:0;pointer-events:none}
 #qload.on{opacity:1;pointer-events:auto}
 #qload.off{opacity:0;pointer-events:none;transition:opacity .45s}
@@ -297,7 +297,7 @@ body[data-stage="title"] .setup{background:rgba(0,0,0,.48)}
   .qtheme{font-size:4.6vw}
   #counter{top:9.5vh}
   .expHandle{top:9.5vh;font-size:4vw}
-  #endBtn{top:15vh}
+  
   .panel.band,.amini{max-height:46vh;left:2.5vw;right:2.5vw}
   .panel.band .q{font-size:6.6vw;line-height:1.35}
   .panel.band .q .ch{font-size:5.8vw}
@@ -348,6 +348,37 @@ body[data-stage="title"] .setup{background:rgba(0,0,0,.48)}
   #nav{display:none!important}
   .amini .ahint{display:none}
 }
+
+/* ===== 縦持ちレイアウト修正（2026-12-31実機指摘） ===== */
+@media (orientation: portrait){
+  .qhead{right:43vw;max-width:55vw}
+  .expHandle{top:1.2vh;right:2.5vw;font-size:3.5vw;max-width:40vw;text-align:center;padding:.45em .7em}
+  #counter{top:8.5vh;right:2.5vw}
+  #geocredit{top:13.5vh!important;left:2.5vw!important;font-size:11px!important;max-width:94vw;white-space:nowrap}
+  .panel.band{max-height:54dvh;padding:14px 14px 16px;gap:10px;overflow:hidden}
+  .panel.band .ptxt{overflow-y:auto;max-height:calc(54dvh - 30px);-webkit-overflow-scrolling:touch;pointer-events:auto;padding-right:2px}
+  .panel.band .q{font-size:5.4vw;line-height:1.45}
+  .panel.band .ctx.only{font-size:5.2vw;line-height:1.5}
+  .panel.band .q .ch{font-size:5vw;line-height:1.4}
+  .ox.compact div{width:13vw;height:13vw;font-size:9vw}
+  .apanel{flex-direction:column;max-height:64dvh;overflow:hidden;padding:14px;gap:10px}
+  .apanel .ptxt{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;pointer-events:auto;padding-right:2px}
+  .apanel .aside{flex:none;max-width:none;width:100%;align-items:stretch}
+  .apanel .btn3d{width:100%;font-size:4.6vw;padding:.7em .5em;white-space:normal}
+  .why{font-size:4.1vw;line-height:1.5}
+  .why .appeal{font-size:4.9vw}
+  .why .appeal2{font-size:4.8vw}
+  .aword{font-size:6.4vw}
+  .abadge{font-size:9.5vw}
+  .src{font-size:3vw}
+  .expVisuals{left:3vw;right:3vw;width:auto;top:16.8dvh!important;bottom:auto;flex-direction:row;align-items:flex-start;justify-content:center;max-height:15.5dvh}
+  .expVisuals>*{flex:1 1 0;min-width:0;max-width:100%}
+  .expVisuals .aimg,.expVisuals .agraph,.expVisuals .aimg.a-hamanasu,.expVisuals .agraph.dune30{width:100%;max-width:100%;max-height:15dvh;object-fit:contain}
+  .mh.many{top:14dvh}
+  .amini{max-height:none}
+  .amini .aword{font-size:5.6vw}
+  #bgimg{height:116dvh;top:-8dvh}
+}
 /* タッチ端末：送りボタンと人数調整を常に見せる（PCは今まで通り） */
 @media (pointer: coarse){
   #nav{opacity:1}
@@ -363,7 +394,7 @@ body[data-stage="title"] .setup{background:rgba(0,0,0,.48)}
 <canvas id="pcv"></canvas>
 <div id="ui"></div>
 <div id="qload" aria-live="polite" aria-hidden="true"><div class="spin" aria-hidden="true"></div><div>読み込み中…</div></div>
-<button id="endBtn" title="おしまい画面へ">おしまい</button>
+
 <div id="nav"><button id="prevBtn" aria-label="もどる">‹</button><span id="pg"></span><button id="nextBtn" aria-label="すすむ">›</button></div>
 <div id="ov3d"><iframe id="frame3d" title="3D" allow="fullscreen; accelerometer; gyroscope"></iframe><button id="back3d">← クイズに戻る <small>Esc</small></button><div id="note3d"></div></div>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
@@ -3606,7 +3637,7 @@ return {seaU,beltU,isLand,LAND_H,ll};}
     const n3=geoLabel(S, '銚子', P(BANK_C.lon,BANK_C.lat,12), {size:7.2, color:'#5b3f86', border:'#d1c4e9', fs:52});
     const d1=geoLabel(S, labTown, L1.mid.clone().setY(18), {size:8.4, color:'#b71c1c', border:'#ffcdd2', fs:64});
     const d2=geoLabel(S, labFerry+'（このあたり）\n利根川を渡船で行き来', L2.mid.clone().setY(16), {size:9.6, color:'#0d47a1', border:'#bbdefb', fs:56});
-    const era=geoLabel(S, '1960年代はじめ：神栖町・波崎町は別の町', P(140.74, 35.82, 22), {size:9.2, color:'#1a237e', border:'#fff59d', fs:52});
+    const era=geoLabel(S, '1960年代はじめ：神栖町・波崎町は別の町', P(140.74, 35.82, 22), {size:(innerWidth<innerHeight?5.0:9.2), color:'#1a237e', border:'#fff59d', fs:52});
     const note=geoLabel(S, '利根川を渡船で行き来', L2.mid.clone().add(new T.Vector3(10, 22, 4)), {size:6.8, color:'#0d47a1', border:'#e3f2fd', fs:52});
     note.userData.never=true; [n1,n2,n3,d1,d2,era,note].forEach(o=>{ o.visible=false; exp.add(o); /* already in scene via geoLabel — hide and also keep */ });
 
@@ -4447,6 +4478,18 @@ function renderQ(s,two,stage){
 function fitBand(){
   const p=document.querySelector('.panel.band, .amini');
   if(!p) return;
+  if(innerWidth<innerHeight){
+    p.style.maxHeight=Math.round(innerHeight*0.54)+'px';
+    const t=p.querySelector('.q, .ctx.only'); if(!t) return;
+    const tx=p.querySelector('.ptxt');
+    let fs=innerWidth*0.054; t.style.fontSize=fs+'px';
+    const ch=p.querySelector('.ch'); if(ch) ch.style.fontSize=(fs*0.93)+'px';
+    for(let i=0;i<16 && tx && tx.scrollHeight>tx.clientHeight+2 && fs>16;i++){
+      fs=Math.max(16,fs-0.5); t.style.fontSize=fs+'px'; if(ch) ch.style.fontSize=(fs*0.93)+'px';
+    }
+    if(tx) tx.scrollTop=0;
+    return;
+  }
   const max=Math.round(innerHeight*0.25);
   p.style.maxHeight=max+'px';
   const t=p.querySelector('.q, .ctx.only');
@@ -4459,7 +4502,8 @@ function fitBand(){
 function fitExp(){
   const p=document.querySelector('.apanel');
   if(!p || p.classList.contains('hid')) return;
-  const max=Math.round(innerHeight*0.25);
+  const portrait=innerWidth<innerHeight;
+  const max=Math.round(innerHeight*(portrait?0.60:0.25));
   p.style.maxHeight=max+'px';
   p.style.overflow='hidden';
   const why=p.querySelector('.why');
@@ -4467,16 +4511,17 @@ function fitExp(){
   const tx=p.querySelector('.ptxt');
   if(tx){ tx.classList.remove('autoscroll'); tx.style.removeProperty('--scy'); tx.style.removeProperty('--scd'); }
   /* 読める下限：本文 max(2.2vh,13px)、出典 max(1.2vh,11px) */
-  const vh=innerHeight/100, minW=Math.max(2.2*vh,13), minS=Math.max(1.2*vh,11);
-  let fs=2.55*vh;
+  const vh=innerHeight/100, minW=portrait?13.5:Math.max(2.2*vh,13), minS=portrait?11:Math.max(1.2*vh,11);
+  let fs=portrait?innerWidth*0.041:2.55*vh;
   if(why) why.style.fontSize=fs+'px';
   if(src) src.style.fontSize=Math.max(1.35*vh,minS)+'px';
-  for(let i=0;i<18 && p.scrollHeight>p.clientHeight+2 && fs>minW;i++){
-    fs=Math.max(minW, fs-0.08*vh);
+  for(let i=0;i<24 && (portrait?(tx&&tx.scrollHeight>tx.clientHeight+2):p.scrollHeight>p.clientHeight+2) && fs>minW;i++){
+    fs=Math.max(minW, fs-(portrait?0.4:0.08*vh));
     if(why) why.style.fontSize=fs+'px';
   }
   /* それでも入らない分は、ゆっくり上へ流して全部読めるようにする */
-  if(tx){
+  if(tx && portrait) tx.scrollTop=0;
+  if(tx && !portrait){
     const over=p.scrollHeight-p.clientHeight;
     if(over>2){
       tx.style.setProperty('--scy', (-over-8)+'px');
@@ -4698,8 +4743,6 @@ function open3d(b){ if(!b) return; bgFrame(null); ov.classList.add('on'); S3.pau
   requestAnimationFrame(()=>{ requestAnimationFrame(()=>{ setTimeout(()=>{ fr.src=src3; }, 50); }); }); }
 function close3d(){ if(!ov3dOn()) return; hideQLoad(); clearInterval(walkTimer); ov.classList.remove('on'); fr.onload=null; fr.src='about:blank'; S3.pause(false); const s0=slides[cur]; if(s0&&s0.type==='q'&&s0.bgFrame) bgFrame(s0.bgFrame); try{ window.focus(); }catch(e){} }
 $('#back3d').onclick=close3d;
-/* 右下の小さな「おしまい」：いつでもおしまい画面へ */
-$('#endBtn').onclick=e=>{ e.stopPropagation(); if(ov3dOn()) close3d(); if(slides!==mainSlides){ slides=mainSlides; ret=-1; } go(mainSlides.length-1); };
 addEventListener('message',e=>{ const d=e.data||{}; if(d.quiz3d==='close') close3d(); if(d.quiz3d==='walking') clearInterval(walkTimer); });
 window.__quiz={ go, advance, back, open3d, close3d, enterSpare, leaveSpare, get slides(){return slides;}, get cur(){return cur;}, get st(){return st;} };
 /* ---------- input ---------- */
