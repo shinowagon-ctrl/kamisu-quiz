@@ -169,6 +169,21 @@ max-height:calc(100vh - 78px - env(safe-area-inset-top) - env(safe-area-inset-bo
 @media (max-width:420px){#menuBtn{min-width:118px;padding:0 12px;font-size:20px}}
 body.racing #menuBtn,body.racing #menuHint{display:none!important}
 @media (max-width:430px){#menuHint{max-width:158px;font-size:15px;padding:8px 10px}}
+/* 縦持ちプレイ時：左上ボタンと緑のガイド帯を小さく半透明にして視界を確保 */
+@media (orientation:portrait){
+#qbar{top:calc(42px + env(safe-area-inset-top));gap:5px}
+#qbar button{min-width:0;height:34px;padding:0 10px;font-size:13px;border-width:2px;border-radius:10px;background:#102027b8}
+#menuBtn{min-width:96px;height:38px;font-size:16px;padding:0 10px;border-width:2px}
+#menuBtn .mi{font-size:19px}
+#hud .box{height:24px;line-height:24px;font-size:13px;padding:0 8px;background:#0008}
+#gdir{bottom:calc(148px + env(safe-area-inset-bottom));padding:5px 12px 5px 6px;gap:8px;border-width:2px;border-radius:14px;background:#1b5e20c9}
+#garrow{width:36px;height:36px;font-size:22px;line-height:36px;border-width:2px}
+#gtext{font-size:17px}
+#grem{font-size:12px}
+#stick{width:104px;height:104px}
+#markBtn{width:58px;height:58px;font-size:14px}
+#menuHint{top:calc(52px + env(safe-area-inset-top));max-width:132px;font-size:12px;padding:6px 8px;border-width:2px}
+}
 </style></head><body class="atstart">
 <div id="view"></div><div id="load"><div class="spin" aria-hidden="true"></div><div>読み込み中…</div></div>
 <div id="hud"></div>
@@ -1830,7 +1845,10 @@ window.__hideLoad=function(){
 /* quiz background mode (#attract): no UI, no name, slow orbit — used behind the quiz question screen */
 (function(){ if(location.hash!=='#attract') return;
   var css=document.createElement('style'); css.textContent='body>*:not(#view):not(script){display:none!important}'; document.head.appendChild(css);
-  var a0=0.6, t0=0; function tick(t){ requestAnimationFrame(tick); var A=window.__app; if(!A||!window.__ready||!A.setCam) return; if(!t0) t0=t; var k=(t-t0)/1000, a=a0+k*0.05, r=92, h=46+6*Math.sin(k*0.15);
-    A.setCam([Math.sin(a)*r,h,Math.cos(a)*r],[0,2,0],45); }
+  var a0=0.6, t0=0; function tick(t){ requestAnimationFrame(tick); var A=window.__app; if(!A||!window.__ready||!A.state||!A.applyCamera) return; if(innerWidth>=innerHeight) return; if(!t0) t0=t; var k=(t-t0)/1000;
+    /* 縦持ち: 迷路全体(61.6m四方)が左右端まで収まる距離でゆっくり周回。setCamは存在しないため state.sph を直接設定 */
+    A.state.mode='orbit'; A.state.fly=null; A.state.target.set(0,-4,0);
+    A.state.sph.theta=a0+k*0.05; A.state.sph.phi=1.02+0.03*Math.sin(k*0.15); A.state.sph.r=252;
+    A.applyCamera(); }
   requestAnimationFrame(tick); })();
 </script></body></html>
